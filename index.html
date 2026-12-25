@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moizefb.com — Shop Acc eFootball 2027 (Auth, CTV & Admin)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-2: #18181e;
+      --border: rgba(255,255,255,0.09);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --info: #38bdf8;
+      --font: 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 18px; }
+
+    header {
+      position: sticky; top: 0; z-index: 40; height: 64px;
+      background: rgba(9,9,11,0.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-weight: 800; font-size: 18px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+    .tab {
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tab:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+    .tab.active { color: #fff; background: var(--surface-2); border-color: var(--border); }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+
+    .btn {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 13px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { border-color: rgba(255,255,255,0.22); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ok { background: rgba(16,185,129,0.14); border-color: rgba(16,185,129,0.35); color: #34d399; }
+    .btn-danger { background: rgba(225,29,72,0.14); border-color: rgba(225,29,72,0.35); color: #fb7185; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
+    .r-guest { background: rgba(161,161,170,0.16); color: #d4d4d8; }
+    .r-customer { background: rgba(56,189,248,0.16); color: #7dd3fc; }
+    .r-ctv { background: rgba(245,158,11,0.16); color: #fcd34d; }
+    .r-admin { background: rgba(225,29,72,0.2); color: #fda4af; }
+
+    main { padding: 28px 0 72px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .thumb { aspect-ratio: 16/10; background: #16161c; position: relative; cursor: pointer; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .full { grid-column: 1 / -1; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .input, .select, .textarea {
+      width: 100%; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 9px; padding: 9px 11px; font-size: 13px; outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
+
+    .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13px; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+    tr:last-child td { border-bottom: none; }
+
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .kpi .v { font-size: 20px; font-weight: 800; margin-top: 4px; }
+
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none;
+      align-items: center; justify-content: center; z-index: 90; padding: 16px;
+    }
+    .backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 500px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px; max-height: 92vh; overflow-y: auto;
+    }
+    .modal.wide { max-width: 760px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #18181e; border: 1px solid rgba(255,255,255,0.2); padding: 10px 16px;
+      border-radius: 999px; font-size: 13px; z-index: 120; opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 760px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .tabs { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand" onclick="setView('store')"><span class="dot"></span>MOIZEFB<span style="color:var(--accent)">.COM</span></div>
+      <nav class="tabs">
+        <button class="tab active" data-view="store" onclick="setView('store')">Kho Acc</button>
+        <button class="tab" data-view="orders" onclick="setView('orders')">Đơn của tôi</button>
+        <button class="tab" data-view="ctv" id="tabCtv" onclick="setView('ctv')" style="display:none;">Cổng CTV</button>
+        <button class="tab" data-view="admin" id="tabAdmin" onclick="setView('admin')" style="display:none;">Chủ Shop (Admin)</button>
+        <button class="tab" data-view="cloud" onclick="setView('cloud')">Nối DB Thật</button>
+      </nav>
+      <div class="nav-right" id="authBox"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="sessionBar" class="panel row" style="padding:12px 16px; margin-bottom:20px;">
+      <div id="sessionInfo" class="muted">Đang ở chế độ Khách vãng lai — đăng nhập để mua hàng, theo dõi đơn hoặc dùng quyền CTV/Admin.</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="openAuth('login')">Đăng nhập</button>
+        <button class="btn btn-sm" onclick="openAuth('register')">Đăng ký Khách</button>
+      </div>
+    </div>
+
+    <!-- STORE -->
+    <section id="view-store" class="view active">
+      <div class="row" style="margin-bottom:16px; flex-wrap:wrap;">
+        <div>
+          <h1 style="font-size:24px; font-weight:800;">Kho Acc eFootball 2027</h1>
+          <p class="muted">Acc đã khóa/bán sẽ tự ẩn khỏi kho để không trùng đơn.</p>
+        </div>
+        <input id="qInput" class="input" style="max-width:300px;" placeholder="Tìm mã acc hoặc cầu thủ..." oninput="renderStore()" />
+      </div>
+      <div id="storeGrid" class="grid"></div>
+    </section>
+
+    <!-- CUSTOMER ORDERS -->
+    <section id="view-orders" class="view">
+      <h2 style="font-size:22px; font-weight:800; margin-bottom:12px;">Đơn hàng & thông tin bàn giao</h2>
+      <div id="ordersBox"></div>
+    </section>
+
+    <!-- CTV PORTAL -->
+    <section id="view-ctv" class="view">
+      <h2 style="font-size:22px; font-weight:800; margin-bottom:12px;">Cổng Cộng Tác Viên (CTV)</h2>
+      <div class="kpis" id="ctvKpis"></div>
+      <div class="panel">
+        <h3 style="margin-bottom:12px;">Đăng acc ký gửi (chỉ hiện trong danh sách của bạn & chờ Admin duyệt)</h3>
+        <form onsubmit="createAccount(event, 'pending')">
+          <div class="form-grid">
+            <div><label>Tiêu đề acc</label><input name="title" class="input" required placeholder="Full Epic 3205 • Gullit, Kaká" /></div>
+            <div><label>Giá bán (VNĐ)</label><input name="price" type="number" class="input" required min="10000" /></div>
+            <div><label>Hoa hồng (%)</label><input name="commission" type="number" class="input" value="10" min="1" max="50" /></div>
+            <div><label>Nền tảng</label><select name="platform" class="select"><option>iOS / Android</option><option>Android</option><option>iOS</option></select></div>
+            <div class="full"><label>Thông tin bàn giao (chỉ mở sau khi đơn Hoàn tất)</label><input name="secret" class="input" required placeholder="Konami ID / Mail / Pass tạm" /></div>
+            <div class="full"><label>Ảnh acc (chọn nhiều ảnh)</label><input type="file" accept="image/*" multiple class="input" onchange="stageFiles(event)" /></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:12px;">Gửi ký gửi</button>
+        </form>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Mã</th><th>Acc</th><th>Giá</th><th>Hoa hồng</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="ctvRows"></tbody></table></div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="view-admin" class="view">
+      <h2 style="font-size:22px; font-weight:800; margin-bottom:12px;">Quản trị Chủ Shop (Admin)</h2>
+      <div class="kpis" id="adminKpis"></div>
+      <div class="panel">
+        <h3 style="margin-bottom:12px;">Đăng acc mới lên kho</h3>
+        <form onsubmit="createAccount(event, 'available')">
+          <div class="form-grid">
+            <div><label>Tiêu đề acc</label><input name="title" class="input" required /></div>
+            <div><label>Giá bán (VNĐ)</label><input name="price" type="number" class="input" required min="10000" /></div>
+            <div><label>Hoa hồng CTV (%)</label><input name="commission" type="number" class="input" value="10" min="1" max="50" /></div>
+            <div><label>Nền tảng</label><select name="platform" class="select"><option>iOS / Android</option><option>Android</option><option>iOS</option></select></div>
+            <div class="full"><label>Thông tin bàn giao (ẩn với khách trước khi thanh toán xong)</label><input name="secret" class="input" required /></div>
+            <div class="full"><label>Ảnh acc</label><input type="file" accept="image/*" multiple class="input" onchange="stageFiles(event)" /></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:12px;">Đăng bán ngay</button>
+        </form>
+      </div>
+
+      <h3 style="margin-bottom:10px;">Kho acc & duyệt ký gửi</h3>
+      <div class="table-wrap" style="margin-bottom:20px;"><table><thead><tr><th>Mã</th><th>Acc</th><th>Người đăng</th><th>Giá</th><th>Trạng thái</th><th>Duyệt/Xóa</th></tr></thead><tbody id="adminAccRows"></tbody></table></div>
+
+      <h3 style="margin-bottom:10px;">Tất cả đơn hàng</h3>
+      <div class="table-wrap"><table><thead><tr><th>Mã đơn</th><th>Khách</th><th>Acc</th><th>Tổng</th><th>Trạng thái</th><th>Xử lý</th></tr></thead><tbody id="adminOrderRows"></tbody></table></div>
+
+      <h3 style="margin:20px 0 10px;">Tài khoản người dùng & phân quyền</h3>
+      <div class="table-wrap"><table><thead><tr><th>Tên</th><th>Email</th><th>Vai trò</th><th>Đổi quyền</th></tr></thead><tbody id="adminUserRows"></tbody></table></div>
+    </section>
+
+    <!-- CLOUD GUIDE -->
+    <section id="view-cloud" class="view">
+      <div class="panel">
+        <h2 style="margin-bottom:8px;">Nối Backend thật (Supabase Auth + Postgres + Storage)</h2>
+        <p class="muted" style="margin-bottom:12px;">Khi lên production, thay lớp <code>localStorage</code> bằng Supabase để khách, CTV và Admin dùng chung 1 DB và bật Row Level Security (RLS).</p>
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div><label>Supabase Project URL</label><input id="sbUrl" class="input" placeholder="https://xxxx.supabase.co" /></div>
+          <div><label>Supabase Anon Key</label><input id="sbKey" class="input" placeholder="eyJ..." /></div>
+        </div>
+        <button class="btn btn-primary" onclick="saveCloudConfig()">Lưu cấu hình kết nối</button>
+        <pre class="mono" style="margin-top:16px; background:#09090b; border:1px solid var(--border); padding:14px; border-radius:10px; overflow:auto; font-size:12px;">-- Chạy trong Supabase SQL Editor
+create table if not exists profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  full_name text not null,
+  role text not null default 'customer' check (role in ('customer','ctv','admin'))
+);
+
+create table if not exists accounts (
+  id uuid primary key default gen_random_uuid(),
+  code text unique not null,
+  owner_id uuid references profiles(id),
+  title text not null,
+  platform text not null,
+  price bigint not null,
+  commission_pct int not null default 10,
+  status text not null default 'pending' check (status in ('pending','available','reserved','sold')),
+  images text[] not null default '{}',
+  secret_credentials text not null, -- Chỉ lộ qua RPC/Edge Function sau khi order.status = 'completed'
+  created_at timestamptz default now()
+);
+
+create table if not exists orders (
+  id uuid primary key default gen_random_uuid(),
+  buyer_id uuid references profiles(id) not null,
+  account_id uuid references accounts(id) not null,
+  amount bigint not null,
+  status text not null default 'pending_payment' check (status in ('pending_payment','completed','cancelled')),
+  created_at timestamptz default now()
+);</pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- AUTH MODAL -->
+  <div id="authModal" class="backdrop" onclick="if(event.target===this) closeAuth()">
+    <div class="modal">
+      <div class="row" style="margin-bottom:14px;">
+        <h3 id="authTitle">Đăng nhập</h3>
+        <button class="btn btn-sm" onclick="closeAuth()">Đóng</button>
+      </div>
+      <div class="panel" style="padding:12px; margin-bottom:14px;">
+        <div class="muted" style="margin-bottom:8px;">Tài khoản mẫu để test 3 vai trò (chỉ dùng ở bản demo cục bộ):</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="fillDemo('admin@moizefb.com','Admin#2026')">Test Admin</button>
+          <button class="btn btn-sm" onclick="fillDemo('ctv1@moizefb.com','Ctv#2026')">Test CTV</button>
+          <button class="btn btn-sm" onclick="fillDemo('khach1@moizefb.com','Khach#2026')">Test Khách</button>
+        </div>
+      </div>
+      <form id="authForm" onsubmit="submitAuth(event)">
+        <div id="regNameWrap" style="display:none; margin-bottom:10px;">
+          <label>Tên hiển thị</label><input name="name" class="input" placeholder="Nguyễn Văn A" />
+        </div>
+        <div style="margin-bottom:10px;"><label>Email</label><input name="email" type="email" class="input" required /></div>
+        <div style="margin-bottom:14px;"><label>Mật khẩu</label><input name="password" type="password" class="input" required /></div>
+        <button class="btn btn-primary" style="width:100%;" id="authSubmitBtn">Đăng nhập</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DETAIL MODAL -->
+  <div id="detailModal" class="backdrop" onclick="if(event.target===this) closeDetail()">
+    <div class="modal wide" id="detailBody"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DB_KEY = 'moizefb_full_db_v1';
+    const SESSION_KEY = 'moizefb_session_v1';
+    const CLOUD_KEY = 'moizefb_cloud_v1';
+    let authMode = 'login';
+    let stagedImages = [];
+
+    function svgImg(label, color = '#e11d48') {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="800" height="500" fill="#121218"/><circle cx="670" cy="90" r="190" fill="${color}" opacity="0.18"/><text x="56" y="120" fill="${color}" font-family="monospace" font-size="24" font-weight="700">MOIZEFB.COM</text><text x="56" y="235" fill="#fff" font-family="sans-serif" font-size="36" font-weight="800">${label}</text></svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const SEED = {
+      users: [
+        { id: 'u-admin', name: 'Chủ Shop Moiz', email: 'admin@moizefb.com', password: 'Admin#2026', role: 'admin' },
+        { id: 'u-ctv1', name: 'CTV Minh', email: 'ctv1@moizefb.com', password: 'Ctv#2026', role: 'ctv' },
+        { id: 'u-khach1', name: 'Khách Huy', email: 'khach1@moizefb.com', password: 'Khach#2026', role: 'customer' }
+      ],
+      accounts: [
+        { id: 'a1', code: 'MZ-301', ownerId: 'u-admin', title: 'Full Epic 3215 • Gullit, Kaká, Figo', platform: 'iOS / Android', price: 2450000, commissionPct: 10, status: 'available', images: [svgImg('MZ-301 • Gullit & Kaká')], secret: 'KonamiID: moiz_301 / Pass: ***' },
+        { id: 'a2', code: 'MZ-302', ownerId: 'u-ctv1', title: 'Đội hình 4-3-3 • Koller, Lahm, Best', platform: 'Android', price: 1650000, commissionPct: 12, status: 'pending', images: [svgImg('MZ-302 • CTV Pending', '#f59e0b')], secret: 'KonamiID: ctv_302 / Pass: ***' }
+      ],
+      orders: []
+    };
+
+    let db = JSON.parse(localStorage.getItem(DB_KEY) || 'null') || structuredClone(SEED);
+    let session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+
+    const saveDb = () => localStorage.setItem(DB_KEY, JSON.stringify(db));
+    const fmt = n => Number(n || 0).toLocaleString('vi-VN') + 'đ';
+    const userById = id => db.users.find(u => u.id === id) || { name: 'Hệ thống', role: 'admin' };
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function setView(v) {
+      if (v === 'ctv' && (!session || !['ctv','admin'].includes(session.role))) return toast('Cần tài khoản CTV hoặc Admin');
+      if (v === 'admin' && (!session || session.role !== 'admin')) return toast('Chỉ Admin mới truy cập được');
+      document.querySelectorAll('.view').forEach(s => s.classList.remove('active'));
+      document.getElementById('view-' + v).classList.add('active');
+      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+      renderAll();
+    }
+
+    function openAuth(mode) {
+      authMode = mode;
+      document.getElementById('authTitle').textContent = mode === 'login' ? 'Đăng nhập' : 'Đăng ký tài khoản Khách';
+      document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản';
+      document.getElementById('regNameWrap').style.display = mode === 'register' ? 'block' : 'none';
+      document.getElementById('authModal').classList.add('open');
+    }
+    function closeAuth() { document.getElementById('authModal').classList.remove('open'); }
+    function fillDemo(email, password) {
+      const f = document.getElementById('authForm');
+      f.email.value = email; f.password.value = password;
+    }
+
+    function submitAuth(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const email = fd.get('email').trim().toLowerCase();
+      const password = fd.get('password');
+      if (authMode === 'register') {
+        if (db.users.some(u => u.email === email)) return toast('Email đã tồn tại');
+        const u = { id: 'u-' + Date.now(), name: fd.get('name') || email.split('@')[0], email, password, role: 'customer' };
+        db.users.push(u); saveDb();
+        session = { id: u.id, name: u.name, role: u.role };
+      } else {
+        const u = db.users.find(x => x.email.toLowerCase() === email && x.password === password);
+        if (!u) return toast('Sai email hoặc mật khẩu');
+        session = { id: u.id, name: u.name, role: u.role };
+      }
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      closeAuth(); setView('store'); toast('Đăng nhập thành công');
+    }
+
+    function logout() {
+      session = null; localStorage.removeItem(SESSION_KEY);
+      setView('store'); toast('Đã đăng xuất');
+    }
+
+    function stageFiles(e) {
+      stagedImages = [];
+      Array.from(e.target.files || []).forEach(file => {
+        const r = new FileReader();
+        r.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            const scale = Math.min(1, 860 / img.width);
+            c.width = img.width * scale; c.height = img.height * scale;
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            stagedImages.push(c.toDataURL('image/jpeg', 0.72));
+          };
+          img.src = ev.target.result;
+        };
+        r.readAsDataURL(file);
+      });
+    }
+
+    function createAccount(e, initialStatus) {
+      e.preventDefault();
+      if (!session) return toast('Vui lòng đăng nhập');
+      const fd = new FormData(e.target);
+      const code = 'MZ-' + Math.floor(400 + Math.random() * 599);
+      db.accounts.unshift({
+        id: 'a-' + Date.now(), code, ownerId: session.id,
+        title: fd.get('title'), platform: fd.get('platform'),
+        price: Number(fd.get('price')), commissionPct: Number(fd.get('commission') || 10),
+        status: session.role === 'admin' ? initialStatus : 'pending',
+        images: stagedImages.length ? [...stagedImages] : [svgImg(code + ' • ' + fd.get('title').slice(0,18))],
+        secret: fd.get('secret')
+      });
+      stagedImages = []; e.target.reset(); saveDb(); renderAll();
+      toast(session.role === 'admin' ? 'Đã đăng acc lên kho' : 'Đã gửi ký gửi, chờ Admin duyệt');
+    }
+
+    function openDetail(id) {
+      const a = db.accounts.find(x => x.id === id);
+      if (!a) return;
+      const canBuy = a.status === 'available';
+      document.getElementById('detailBody').innerHTML = `
+        <div class="row" style="margin-bottom:12px;">
+          <div><div class="mono muted">${a.code} • ${a.platform}</div><h3>${a.title}</h3></div>
+          <button class="btn btn-sm" onclick="closeDetail()">Đóng</button>
+        </div>
+        <img src="${a.images[0]}" style="width:100%; max-height:340px; object-fit:contain; background:#000; border-radius:10px; margin-bottom:12px;" />
+        <div class="row">
+          <div class="mono" style="font-size:20px; font-weight:800;">${fmt(a.price)}</div>
+          ${canBuy ? `<button class="btn btn-primary" onclick="buyAccount('${a.id}')">Đặt mua & khóa acc</button>` : `<span class="badge r-guest">Đã khóa / Đã bán</span>`}
+        </div>`;
+      document.getElementById('detailModal').classList.add('open');
+    }
+    function closeDetail() { document.getElementById('detailModal').classList.remove('open'); }
+
+    function buyAccount(id) {
+      if (!session) { closeDetail(); return openAuth('login'); }
+      const a = db.accounts.find(x => x.id === id);
+      if (!a || a.status !== 'available') return toast('Acc không còn trống');
+      a.status = 'reserved';
+      db.orders.unshift({ id: 'OD-' + Math.floor(1000 + Math.random()*9000), buyerId: session.id, accountId: a.id, amount: a.price, status: 'pending_payment' });
+      saveDb(); closeDetail(); setView('orders'); toast('Đã tạo đơn & khóa acc chờ thanh toán');
+    }
+
+    function setOrderStatus(orderId, status) {
+      const o = db.orders.find(x => x.id === orderId);
+      if (!o) return;
+      const a = db.accounts.find(x => x.id === o.accountId);
+      o.status = status;
+      if (a) a.status = status === 'completed' ? 'sold' : (status === 'cancelled' ? 'available' : 'reserved');
+      saveDb(); renderAll(); toast('Đã cập nhật đơn ' + orderId);
+    }
+
+    function approveAcc(id, status) {
+      const a = db.accounts.find(x => x.id === id);
+      if (!a) return;
+      a.status = status; saveDb(); renderAll(); toast('Đã cập nhật trạng thái acc');
+    }
+
+    function deleteAcc(id) {
+      db.accounts = db.accounts.filter(x => x.id !== id);
+      saveDb(); renderAll(); toast('Đã xóa acc');
+    }
+
+    function setRole(userId, role) {
+      const u = db.users.find(x => x.id === userId);
+      if (!u) return;
+      u.role = role;
+      if (session && session.id === userId) session.role = role;
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      saveDb(); renderAll(); toast('Đã đổi quyền');
+    }
+
+    function saveCloudConfig() {
+      localStorage.setItem(CLOUD_KEY, JSON.stringify({ url: sbUrl.value.trim(), key: sbKey.value.trim() }));
+      toast('Đã lưu cấu hình Supabase');
+    }
+
+    function renderAuth() {
+      const box = document.getElementById('authBox');
+      const bar = document.getElementById('sessionInfo');
+      const tabCtv = document.getElementById('tabCtv');
+      const tabAdmin = document.getElementById('tabAdmin');
+      if (!session) {
+        box.innerHTML = `<button class="btn btn-primary btn-sm" onclick="openAuth('login')">Đăng nhập</button>`;
+        bar.innerHTML = `Chế độ <strong>Khách vãng lai</strong> — đăng nhập để mua hàng, theo dõi đơn hoặc mở quyền CTV/Admin.`;
+        tabCtv.style.display = 'none'; tabAdmin.style.display = 'none';
+        return;
+      }
+      const roleMap = { customer: ['Khách hàng','r-customer'], ctv: ['CTV','r-ctv'], admin: ['Chủ Shop (Admin)','r-admin'] };
+      const [label, cls] = roleMap[session.role] || ['Khách','r-guest'];
+      box.innerHTML = `<span class="badge ${cls}">${label}</span><button class="btn btn-sm" onclick="logout()">Thoát</button>`;
+      bar.innerHTML = `Đang đăng nhập: <strong>${session.name}</strong> <span class="badge ${cls}">${label}</span>`;
+      tabCtv.style.display = ['ctv','admin'].includes(session.role) ? '' : 'none';
+      tabAdmin.style.display = session.role === 'admin' ? '' : 'none';
+    }
+
+    function renderStore() {
+      const q = (document.getElementById('qInput').value || '').toLowerCase();
+      const list = db.accounts.filter(a => a.status === 'available' && (a.code + ' ' + a.title).toLowerCase().includes(q));
+      document.getElementById('storeGrid').innerHTML = list.map(a => `
+        <article class="card">
+          <div class="thumb" onclick="openDetail('${a.id}')"><img src="${a.images[0]}" alt="${a.title}" /></div>
+          <div class="card-body">
+            <div class="mono muted">${a.code} • ${a.platform}</div>
+            <h3 style="font-size:15px;">${a.title}</h3>
+            <div class="card-foot">
+              <strong class="mono">${fmt(a.price)}</strong>
+              <button class="btn btn-primary btn-sm" onclick="openDetail('${a.id}')">Chi tiết</button>
+            </div>
+          </div>
+        </article>`).join('') || `<p class="muted">Hiện không có acc trống.</p>`;
+    }
+
+    function renderOrders() {
+      const box = document.getElementById('ordersBox');
+      if (!session) return box.innerHTML = `<div class="panel muted">Vui lòng đăng nhập để xem đơn hàng của bạn.</div>`;
+      const mine = db.orders.filter(o => o.buyerId === session.id);
+      if (!mine.length) return box.innerHTML = `<div class="panel muted">Bạn chưa có đơn nào.</div>`;
+      box.innerHTML = mine.map(o => {
+        const a = db.accounts.find(x => x.id === o.accountId) || {};
+        return `<div class="panel">
+          <div class="row"><strong>${o.id} • ${a.title || o.accountId}</strong><span class="badge r-customer">${o.status}</span></div>
+          <div class="mono muted" style="margin:6px 0;">Tổng: ${fmt(o.amount)}</div>
+          <div class="panel" style="margin:0; padding:10px; background:#09090b;">
+            ${o.status === 'completed' ? `<div class="mono" style="color:#34d399;">Thông tin bàn giao: ${a.secret || 'Liên hệ shop'}</div>` : `<span class="muted">Thông tin acc sẽ mở khóa sau khi Admin xác nhận thanh toán xong.</span>`}
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderCtv() {
+      if (!session) return;
+      const mine = db.accounts.filter(a => a.ownerId === session.id || session.role === 'admin');
+      const sold = mine.filter(a => a.status === 'sold');
+      const estComm = sold.reduce((s, a) => s + Math.round(a.price * a.commissionPct / 100), 0);
+      document.getElementById('ctvKpis').innerHTML = `
+        <div class="kpi"><div class="muted">Acc đã đăng</div><div class="v mono">${mine.length}</div></div>
+        <div class="kpi"><div class="muted">Acc đã bán</div><div class="v mono">${sold.length}</div></div>
+        <div class="kpi"><div class="muted">Hoa hồng tạm tính</div><div class="v mono" style="color:#34d399;">${fmt(estComm)}</div></div>`;
+      document.getElementById('ctvRows').innerHTML = mine.map(a => `
+        <tr>
+          <td class="mono">${a.code}</td><td>${a.title}</td><td class="mono">${fmt(a.price)}</td>
+          <td class="mono">${a.commissionPct}%</td><td>${a.status}</td>
+          <td><button class="btn btn-sm" onclick="navigator.clipboard.writeText('[${a.code}] ${a.title} - ${fmt(a.price)}'); toast('Đã copy bài đăng')">Copy bài</button></td>
+        </tr>`).join('');
+    }
+
+    function renderAdmin() {
+      if (!session || session.role !== 'admin') return;
+      const rev = db.orders.filter(o => o.status === 'completed').reduce((s, o) => s + o.amount, 0);
+      document.getElementById('adminKpis').innerHTML = `
+        <div class="kpi"><div class="muted">Doanh thu hoàn tất</div><div class="v mono" style="color:#34d399;">${fmt(rev)}</div></div>
+        <div class="kpi"><div class="muted">Chờ duyệt</div><div class="v mono">${db.accounts.filter(a=>a.status==='pending').length}</div></div>
+        <div class="kpi"><div class="muted">Tổng tài khoản user</div><div class="v mono">${db.users.length}</div></div>`;
+
+      document.getElementById('adminAccRows').innerHTML = db.accounts.map(a => `
+        <tr>
+          <td class="mono">${a.code}</td><td>${a.title}</td><td>${userById(a.ownerId).name}</td>
+          <td class="mono">${fmt(a.price)}</td><td>${a.status}</td>
+          <td style="display:flex; gap:6px;">
+            ${a.status === 'pending' ? `<button class="btn btn-sm btn-ok" onclick="approveAcc('${a.id}','available')">Duyệt</button>` : ''}
+            <button class="btn btn-sm btn-danger" onclick="deleteAcc('${a.id}')">Xóa</button>
+          </td>
+        </tr>`).join('');
+
+      document.getElementById('adminOrderRows').innerHTML = db.orders.map(o => `
+        <tr>
+          <td class="mono">${o.id}</td><td>${userById(o.buyerId).name}</td><td class="mono">${o.accountId}</td>
+          <td class="mono">${fmt(o.amount)}</td><td>${o.status}</td>
+          <td style="display:flex; gap:6px;">
+            <button class="btn btn-sm btn-ok" onclick="setOrderStatus('${o.id}','completed')">Hoàn tất</button>
+            <button class="btn btn-sm btn-danger" onclick="setOrderStatus('${o.id}','cancelled')">Hủy</button>
+          </td>
+        </tr>`).join('') || `<tr><td colspan="6" class="muted">Chưa có đơn hàng.</td></tr>`;
+
+      document.getElementById('adminUserRows').innerHTML = db.users.map(u => `
+        <tr>
+          <td>${u.name}</td><td class="mono">${u.email}</td><td>${u.role}</td>
+          <td>
+            <select class="select" style="width:auto;" onchange="setRole('${u.id}', this.value)">
+              <option value="customer" ${u.role==='customer'?'selected':''}>customer</option>
+              <option value="ctv" ${u.role==='ctv'?'selected':''}>ctv</option>
+              <option value="admin" ${u.role==='admin'?'selected':''}>admin</option>
+            </select>
+          </td>
+        </tr>`).join('');
+    }
+
+    function renderAll() {
+      const cfg = JSON.parse(localStorage.getItem(CLOUD_KEY) || '{}');
+      if (cfg.url) sbUrl.value = cfg.url;
+      if (cfg.key) sbKey.value = cfg.key;
+      renderAuth(); renderStore(); renderOrders(); renderCtv(); renderAdmin();
+    }
+    renderAll();
+  </script>
+</body>
+</html>
