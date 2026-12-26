@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moizefb.com — Shop Acc eFootball 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-2: #18181e;
+      --border: rgba(255,255,255,0.09);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --err: #fb7185;
+      --font: 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; overflow-x: hidden; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 18px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .err-msg { color: var(--err); font-size: 12px; min-height: 18px; margin-bottom: 8px; }
+
+    header { position: sticky; top: 0; z-index: 50; height: 64px; background: rgba(9,9,11,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-weight: 800; font-size: 18px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .tabs { display: flex; gap: 4px; }
+    .tab { background: transparent; border: 1px solid transparent; color: var(--muted); padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .tab.active { color: #fff; background: var(--surface-2); border-color: var(--border); }
+    .mobile-tabs { display: none; }
+
+    .btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 8px 13px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .btn:hover { border-color: rgba(255,255,255,0.22); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ok { background: rgba(16,185,129,0.14); border-color: rgba(16,185,129,0.35); color: #34d399; }
+    .btn-danger { background: rgba(225,29,72,0.14); border-color: rgba(225,29,72,0.35); color: #fb7185; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
+    .b-ok { background: rgba(16,185,129,0.15); color: #34d399; }
+    .b-warn { background: rgba(245,158,11,0.15); color: #fbbf24; }
+    .b-info { background: rgba(56,189,248,0.15); color: #7dd3fc; }
+    .b-err { background: rgba(225,29,72,0.15); color: #fb7185; }
+
+    main { padding: 24px 0 72px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; align-items: center; padding: 20px 0 28px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; line-height: 1.15; margin: 10px 0; }
+    .hero-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .hero-box img { width: 100%; height: 220px; object-fit: cover; display: block; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .thumb { aspect-ratio: 16/10; background: #16161c; position: relative; cursor: pointer; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pill { position: absolute; top: 8px; left: 8px; background: rgba(9,9,11,0.85); border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .pill-r { left: auto; right: 8px; color: #34d399; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .strike { color: var(--muted); text-decoration: line-through; font-size: 12px; margin-right: 6px; }
+    .card-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .full { grid-column: 1 / -1; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .input, .select, .textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; font-size: 13px; outline: none; }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
+    .pass-wrap { position: relative; display: flex; align-items: center; }
+    .pass-wrap .input { padding-right: 64px; }
+    .pass-toggle { position: absolute; right: 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; font-size: 11px; cursor: pointer; }
+
+    .auth-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--bg); padding: 4px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .auth-switch button { background: transparent; border: none; padding: 8px; border-radius: 7px; font-weight: 700; font-size: 13px; color: var(--muted); cursor: pointer; }
+    .auth-switch button.active { background: var(--surface-2); color: #fff; }
+
+    .qr-box { display: grid; grid-template-columns: 220px 1fr; gap: 18px; align-items: start; }
+    .qr-frame { width: 220px; height: 220px; border-radius: 12px; border: 1px solid var(--border); background: #fff; padding: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .qr-frame img { width: 100%; height: 100%; object-fit: contain; }
+
+    .preview-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .preview-item { position: relative; width: 96px; height: 64px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+    .preview-item img { width: 100%; height: 100%; object-fit: cover; }
+    .preview-item button { position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; border-radius: 50%; border: none; background: rgba(0,0,0,0.75); cursor: pointer; }
+
+    .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 700px; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 13px; text-align: left; vertical-align: middle; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+
+    .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+    .backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 500px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; max-height: 92vh; overflow-y: auto; }
+    .modal.wide { max-width: 780px; }
+    .thumbs { display: flex; gap: 8px; overflow-x: auto; margin-top: 10px; }
+    .thumbs img { width: 82px; height: 54px; object-fit: cover; border-radius: 6px; border: 2px solid transparent; cursor: pointer; opacity: 0.7; }
+    .thumbs img.active { border-color: var(--accent); opacity: 1; }
+
+    .drawer-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none; justify-content: flex-end; z-index: 110; }
+    .drawer-bg.open { display: flex; }
+    .drawer { width: 100%; max-width: 410px; height: 100%; background: var(--surface); border-left: 1px solid var(--border); padding: 20px; display: flex; flex-direction: column; }
+    .drawer-list { flex: 1; overflow-y: auto; margin: 14px 0; display: flex; flex-direction: column; gap: 10px; }
+
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #18181e; border: 1px solid rgba(255,255,255,0.2); padding: 10px 16px; border-radius: 999px; font-size: 13px; z-index: 200; opacity: 0; pointer-events: none; transition: opacity .2s; }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 820px) {
+      .hero, .qr-box { grid-template-columns: 1fr; }
+      .qr-frame { width: 100%; max-width: 240px; margin: 0 auto; }
+      .form-grid { grid-template-columns: 1fr; }
+      .tabs { display: none; }
+      .mobile-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 10px 18px; background: var(--surface); border-bottom: 1px solid var(--border); }
+      .mobile-tabs .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand" onclick="setView('store')"><span class="dot"></span><span id="brandText">MOIZEFB.COM</span></div>
+      <nav class="tabs">
+        <button class="tab active" data-v="store" onclick="setView('store')">Kho Acc</button>
+        <button class="tab" data-v="services" onclick="setView('services')">Coin & Mod</button>
+        <button class="tab" data-v="wallet" onclick="setView('wallet')">Nạp QR & Đơn</button>
+        <button class="tab" data-v="ctv" id="navCtv" onclick="setView('ctv')" style="display:none;">Cổng CTV</button>
+        <button class="tab" data-v="admin" id="navAdmin" onclick="setView('admin')" style="display:none;">Admin</button>
+      </nav>
+      <div class="row" style="gap:8px;">
+        <button class="btn btn-sm" onclick="openCart()">Giỏ <span id="cartCount" class="badge b-info">0</span></button>
+        <div id="authActions"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-tabs">
+    <button class="tab active" data-v="store" onclick="setView('store')">Kho Acc</button>
+    <button class="tab" data-v="services" onclick="setView('services')">Coin & Mod</button>
+    <button class="tab" data-v="wallet" onclick="setView('wallet')">Nạp QR & Đơn</button>
+    <button class="tab" data-v="ctv" id="mNavCtv" onclick="setView('ctv')" style="display:none;">Cổng CTV</button>
+    <button class="tab" data-v="admin" id="mNavAdmin" onclick="setView('admin')" style="display:none;">Admin</button>
+  </div>
+
+  <main class="container">
+    <!-- STORE -->
+    <section id="view-store" class="view active">
+      <div class="hero">
+        <div>
+          <span class="badge b-info" id="heroBadge">eFootball 2027 • Moizlet Efootball</span>
+          <h1 id="heroTitle">Mua / Thuê Acc eFootball 2027</h1>
+          <p class="muted" id="heroSub" style="font-size:15px; margin-bottom:16px;">Khách thường xem thoải mái. Đăng ký / Đăng nhập để nạp QR, thuê/mua acc và nhận bàn giao.</p>
+          <div class="row" style="justify-content:flex-start; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="document.getElementById('catalog').scrollIntoView()">Xem kho MEFB</button>
+            <button class="btn" onclick="openAuth('register')">Đăng ký tài khoản</button>
+          </div>
+        </div>
+        <div class="hero-box" id="heroFeatured"></div>
+      </div>
+
+      <div id="catalog">
+        <div class="toolbar">
+          <input id="qInput" class="input" style="max-width:300px;" placeholder="Tìm MEFB-xxxx hoặc cầu thủ..." oninput="renderStore()" />
+          <select id="catFilter" class="select" style="width:auto;" onchange="renderStore()">
+            <option value="all">Tất cả nhóm</option>
+            <option value="Trắng thông tin">Trắng thông tin</option>
+            <option value="Dính liên kết">Dính liên kết</option>
+            <option value="Clone Coin">Clone Coin</option>
+          </select>
+          <select id="sortFilter" class="select" style="width:auto;" onchange="renderStore()">
+            <option value="new">Mới nhất</option>
+            <option value="asc">Giá thấp → cao</option>
+            <option value="desc">Giá cao → thấp</option>
+          </select>
+        </div>
+        <div id="storeGrid" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="view-services" class="view">
+      <h2 style="font-size:22px; font-weight:800; margin-bottom:12px;">Nạp Coin & Cài Mod</h2>
+      <div id="serviceGrid" class="grid"></div>
+    </section>
+
+    <!-- WALLET & QR -->
+    <section id="view-wallet" class="view">
+      <div id="walletGuestNotice" class="panel" style="display:none;">
+        <h3 style="margin-bottom:6px;">Đăng ký hoặc Đăng nhập để nạp tiền QR</h3>
+        <p class="muted" style="margin-bottom:12px;">Khách chưa đăng nhập chỉ xem được kho. Tạo tài khoản để quét QR, nạp ví và xem đơn.</p>
+        <div class="row" style="justify-content:flex-start; gap:8px;">
+          <button class="btn btn-primary" onclick="openAuth('register')">Đăng ký ngay</button>
+          <button class="btn" onclick="openAuth('login')">Đăng nhập</button>
+        </div>
+      </div>
+      <div id="walletAuthBox" style="display:none;">
+        <div class="panel row" style="flex-wrap:wrap;">
+          <div>
+            <div class="muted">Số dư ví của <strong id="walletUserName">—</strong></div>
+            <div id="walletBalance" class="mono" style="font-size:26px; font-weight:800; color:#34d399;">0đ</div>
+          </div>
+          <div class="muted">Quét mã QR, đính kèm biên lai (nếu có) và gửi phiếu chờ Admin duyệt.</div>
+        </div>
+
+        <div class="panel qr-box">
+          <div class="qr-frame"><img id="payQrImg" alt="Mã QR thanh toán" /></div>
+          <div>
+            <div class="badge b-ok" style="margin-bottom:8px;">Thanh toán chuyển khoản QR</div>
+            <h3 id="payBankName" style="font-size:18px; margin-bottom:6px;">—</h3>
+            <div class="mono" style="margin-bottom:4px;">STK: <strong id="payAccountNo">—</strong> <button class="btn btn-sm" onclick="copyText(db.payment.accountNo)">Copy</button></div>
+            <div class="muted" style="margin-bottom:4px;">Chủ TK: <strong id="payHolder">—</strong></div>
+            <div class="mono muted" style="margin-bottom:14px;">Nội dung: <strong id="payMemo">—</strong> <button class="btn btn-sm" onclick="copyText(getUserMemo())">Copy</button></div>
+            <form onsubmit="requestTopup(event)" class="form-grid">
+              <div><label>Số tiền đã CK (VNĐ)</label><input name="amount" type="number" min="10000" step="10000" class="input" placeholder="100000" required /></div>
+              <div><label>Mã giao dịch / Ghi chú</label><input name="ref" class="input" placeholder="FT123456 hoặc giờ CK" /></div>
+              <div class="full"><label>Ảnh biên lai / bill CK (tùy chọn)</label><input type="file" accept="image/*" class="input" onchange="handleReceiptFile(event)" /></div>
+              <div class="full"><button class="btn btn-primary">Đã CK — Gửi phiếu nạp</button></div>
+            </form>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom:10px;">Lịch sử nạp tiền</h3>
+        <div class="table-wrap" style="margin-bottom:18px;"><table><thead><tr><th>Mã</th><th>Số tiền</th><th>Nội dung / Bill</th><th>Trạng thái</th></tr></thead><tbody id="topupRows"></tbody></table></div>
+        <h3 style="margin-bottom:10px;">Đơn mua / thuê của tôi</h3>
+        <div id="myOrderBox"></div>
+      </div>
+    </section>
+
+    <!-- CTV -->
+    <section id="view-ctv" class="view">
+      <h2 style="font-size:22px; font-weight:800; margin-bottom:12px;">Cổng CTV</h2>
+      <div class="panel">
+        <h3 style="margin-bottom:10px;">Ký gửi acc (chờ Admin duyệt)</h3>
+        <form onsubmit="submitAccount(event, 'pending')">
+          <div class="form-grid">
+            <div><label>Tiêu đề</label><input name="title" class="input" required /></div>
+            <div><label>Nhóm</label><select name="category" class="select"><option>Trắng thông tin</option><option>Dính liên kết</option><option>Clone Coin</option></select></div>
+            <div><label>Giá bán (VNĐ)</label><input name="price" type="number" class="input" required min="10000" /></div>
+            <div><label>Giá thuê / ngày (0 nếu không cho thuê)</label><input name="rentPrice" type="number" class="input" value="0" min="0" /></div>
+            <div class="full"><label>Thông tin bàn giao</label><input name="secret" class="input" required /></div>
+            <div class="full"><label>Ảnh acc</label><input type="file" accept="image/*" multiple class="input" onchange="stageFiles(event)" /><div class="preview-strip" data-preview></div></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:12px;">Gửi ký gửi</button>
+        </form>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Mã</th><th>Acc</th><th>Giá bán</th><th>Thuê/ngày</th><th>Trạng thái</th><th>Copy</th></tr></thead><tbody id="ctvRows"></tbody></table></div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="view-admin" class="view">
+      <h2 style="font-size:22px; font-weight:800; margin-bottom:12px;">Admin — QR Thanh Toán, Giao Diện & Kho Acc</h2>
+
+      <div class="panel">
+        <h3 style="margin-bottom:12px;">Thêm / Chỉnh mã QR thanh toán</h3>
+        <form onsubmit="savePaymentQR(event)">
+          <div class="form-grid">
+            <div><label>Ngân hàng / Ví</label><input id="qrBank" class="input" required /></div>
+            <div><label>Số tài khoản</label><input id="qrAcc" class="input" required /></div>
+            <div><label>Chủ tài khoản</label><input id="qrHolder" class="input" required /></div>
+            <div><label>Tiền tố nội dung CK</label><input id="qrPrefix" class="input" required /></div>
+            <div class="full"><label>Tải ảnh mã QR từ máy (tự nén)</label><input type="file" accept="image/*" class="input" onchange="handleQrFile(event)" /></div>
+            <div class="full"><label>Hoặc dán link ảnh QR</label><input id="qrUrl" class="input" placeholder="https://..." /></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:12px;">Lưu mã QR</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-bottom:12px;">Tùy chỉnh giao diện web</h3>
+        <form onsubmit="saveSiteSettings(event)">
+          <div class="form-grid">
+            <div><label>Tên thương hiệu</label><input id="setBrand" class="input" required /></div>
+            <div><label>Màu nhấn</label><input id="setAccent" type="color" class="input" style="height:38px;padding:3px;" /></div>
+            <div><label>Tiêu đề Hero</label><input id="setTitle" class="input" /></div>
+            <div><label>Mô tả Hero</label><input id="setSub" class="input" /></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:12px;">Lưu giao diện</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-bottom:12px;">Đăng acc mới & up nhiều ảnh</h3>
+        <form onsubmit="submitAccount(event, 'available')">
+          <div class="form-grid">
+            <div><label>Tiêu đề</label><input name="title" class="input" required /></div>
+            <div><label>Nhóm</label><select name="category" class="select"><option>Trắng thông tin</option><option>Dính liên kết</option><option>Clone Coin</option></select></div>
+            <div><label>Giá gốc (gạch ngang)</label><input name="oldPrice" type="number" class="input" value="0" min="0" /></div>
+            <div><label>Giá bán (VNĐ)</label><input name="price" type="number" class="input" required min="10000" /></div>
+            <div><label>Giá thuê / ngày</label><input name="rentPrice" type="number" class="input" value="0" min="0" /></div>
+            <div><label>Thông tin bàn giao</label><input name="secret" class="input" required /></div>
+            <div class="full"><label>Ảnh acc</label><input type="file" accept="image/*" multiple class="input" onchange="stageFiles(event)" /><div class="preview-strip" data-preview></div></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:12px;">Đăng bán</button>
+        </form>
+      </div>
+
+      <h3 style="margin-bottom:8px;">Duyệt nạp tiền QR</h3>
+      <div class="table-wrap" style="margin-bottom:16px;"><table><thead><tr><th>Mã</th><th>Khách</th><th>Số tiền</th><th>Bill / Ref</th><th>Trạng thái</th><th>Duyệt</th></tr></thead><tbody id="adminTopupRows"></tbody></table></div>
+
+      <h3 style="margin-bottom:8px;">Kho acc & duyệt ký gửi</h3>
+      <div class="table-wrap" style="margin-bottom:16px;"><table><thead><tr><th>Mã</th><th>Ảnh</th><th>Acc</th><th>Giá</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="adminAccRows"></tbody></table></div>
+
+      <h3 style="margin-bottom:8px;">Đơn hàng</h3>
+      <div class="table-wrap" style="margin-bottom:16px;"><table><thead><tr><th>Mã</th><th>Khách</th><th>Mục</th><th>Tổng</th><th>Trạng thái</th><th>Xử lý</th></tr></thead><tbody id="adminOrderRows"></tbody></table></div>
+
+      <h3 style="margin-bottom:8px;">Phân quyền user</h3>
+      <div class="table-wrap"><table><thead><tr><th>Tên</th><th>Email</th><th>Vai trò</th><th>Đổi quyền</th></tr></thead><tbody id="adminUserRows"></tbody></table></div>
+    </section>
+  </main>
+
+  <!-- AUTH MODAL -->
+  <div id="authModal" class="backdrop" onclick="if(event.target===this) closeAuth()">
+    <div class="modal">
+      <div class="row" style="margin-bottom:12px;"><h3 id="authTitle">Tài khoản</h3><button class="btn btn-sm" onclick="closeAuth()">Đóng</button></div>
+      <div class="auth-switch">
+        <button type="button" id="swLogin" class="active" onclick="switchAuthMode('login')">Đăng nhập</button>
+        <button type="button" id="swRegister" onclick="switchAuthMode('register')">Đăng ký</button>
+      </div>
+      <div class="panel" style="padding:10px;margin-bottom:12px;">
+        <div class="muted" style="margin-bottom:6px;">Tài khoản test (bản cục bộ):</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" onclick="fillDemo('admin@moizefb.com','Admin#2026')">Admin</button>
+          <button type="button" class="btn btn-sm" onclick="fillDemo('ctv1@moizefb.com','Ctv#2026')">CTV</button>
+          <button type="button" class="btn btn-sm" onclick="fillDemo('khach1@moizefb.com','Khach#2026')">Khách</button>
+        </div>
+      </div>
+      <form id="authForm" onsubmit="submitAuth(event)">
+        <div id="regNameWrap" style="display:none;margin-bottom:10px;"><label>Tên hiển thị</label><input name="name" class="input" placeholder="VD: Huy Nguyễn" /></div>
+        <div style="margin-bottom:10px;"><label>Email</label><input name="email" type="email" class="input" required placeholder="ban@email.com" /></div>
+        <div style="margin-bottom:10px;">
+          <label>Mật khẩu</label>
+          <div class="pass-wrap">
+            <input id="authPass" name="password" type="password" class="input" required minlength="6" placeholder="Ít nhất 6 ký tự" />
+            <button type="button" class="pass-toggle" onclick="togglePass('authPass', this)">Hiện</button>
+          </div>
+        </div>
+        <div id="regConfirmWrap" style="display:none;margin-bottom:10px;">
+          <label>Nhập lại mật khẩu</label>
+          <div class="pass-wrap">
+            <input id="authPass2" name="password2" type="password" class="input" placeholder="Nhập lại mật khẩu" />
+            <button type="button" class="pass-toggle" onclick="togglePass('authPass2', this)">Hiện</button>
+          </div>
+        </div>
+        <div id="authErr" class="err-msg"></div>
+        <button class="btn btn-primary" style="width:100%;" id="authBtn">Đăng nhập</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DETAIL MODAL -->
+  <div id="detailModal" class="backdrop" onclick="if(event.target===this) closeDetail()">
+    <div class="modal wide" id="detailBody"></div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div id="cartDrawer" class="drawer-bg" onclick="if(event.target===this) closeCart()">
+    <div class="drawer">
+      <div class="row"><h3>Giỏ hàng</h3><button class="btn btn-sm" onclick="closeCart()">Đóng</button></div>
+      <div id="cartItems" class="drawer-list"></div>
+      <div style="border-top:1px solid var(--border);padding-top:12px;">
+        <div class="row" style="margin-bottom:10px;"><span class="muted">Tổng</span><strong id="cartTotal" class="mono">0đ</strong></div>
+        <button class="btn btn-primary" style="width:100%;margin-bottom:8px;" onclick="checkoutCartByWallet()">Thanh toán bằng Ví</button>
+        <button class="btn" style="width:100%;" onclick="copyText(buildBill())">Copy bill gửi Shop</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DB_KEY = 'moizefb_shop_v6';
+    const SES_KEY = 'moizefb_ses_v6';
+    let authMode = 'login', stagedImages = [], stagedQr = '', stagedReceipt = '', cart = [];
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function svgCard(code, title, color = '#e11d48') {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="800" height="500" fill="#121218"/><circle cx="670" cy="85" r="200" fill="${color}" opacity="0.16"/><text x="54" y="110" fill="${color}" font-family="monospace" font-size="24" font-weight="700">${esc(code)}</text><text x="54" y="220" fill="#fff" font-family="sans-serif" font-size="36" font-weight="800">${esc(title.slice(0,26))}</text></svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const SEED = {
+      settings: { brand: 'MOIZEFB.COM', accent: '#e11d48', badge: 'eFootball 2027 • Moizlet Efootball', title: 'Mua / Thuê Acc eFootball 2027', sub: 'Khách thường xem thoải mái. Đăng ký / Đăng nhập để nạp QR, thuê/mua acc và nhận bàn giao.' },
+      payment: { bank: 'MB Bank', accountNo: '0000000000', holder: 'ADMIN MOIZEFB', prefix: 'MEFB', qrImage: svgCard('QR PAY', 'Admin chưa up QR', '#10b981') },
+      users: [
+        { id: 'u-admin', name: 'Chủ Shop Moiz', email: 'admin@moizefb.com', password: 'Admin#2026', role: 'admin', balance: 0 },
+        { id: 'u-ctv', name: 'CTV Minh', email: 'ctv1@moizefb.com', password: 'Ctv#2026', role: 'ctv', balance: 0 },
+        { id: 'u-khach', name: 'Khách Huy', email: 'khach1@moizefb.com', password: 'Khach#2026', role: 'customer', balance: 500000 }
+      ],
+      accounts: [
+        { id: 'a1', code: 'MEFB-101', ownerId: 'u-admin', title: 'Trắng thông tin • Gullit, Kaká, Figo', category: 'Trắng thông tin', oldPrice: 2800000, price: 2450000, rentPrice: 120000, status: 'available', images: [svgCard('MEFB-101','Gullit • Kaká • Figo'), svgCard('MEFB-101','Dự bị Epic','#10b981')], secret: 'KonamiID: mefb_101 / Pass: 8899' },
+        { id: 'a2', code: 'MEFB-102', ownerId: 'u-ctv', title: 'Dính liên kết • Koller, Lahm, Best', category: 'Dính liên kết', oldPrice: 750000, price: 480000, rentPrice: 45000, status: 'available', images: [svgCard('MEFB-102','Koller • Lahm','#f59e0b')], secret: 'KonamiID: mefb_102 / Pass: 4411' },
+        { id: 'a3', code: 'MEFB-103', ownerId: 'u-admin', title: 'Clone Coin • Sẵn 5.000 Coins', category: 'Clone Coin', oldPrice: 0, price: 320000, rentPrice: 0, status: 'available', images: [svgCard('MEFB-103','Clone 5000 Coins','#38bdf8')], secret: 'KonamiID: mefb_103 / Pass: 2233' }
+      ],
+      services: [
+        { id: 'COIN-1040', title: 'Gói 1.040 Coin eFootball', price: 220000 },
+        { id: 'COIN-2130', title: 'Gói 2.130 Coin eFootball', price: 420000 },
+        { id: 'MOD-AND', title: 'Cài Mod Android', price: 150000 },
+        { id: 'MOD-IOS', title: 'Cài Mod iOS', price: 200000 }
+      ],
+      topups: [],
+      orders: []
+    };
+
+    let db = (() => { try { return JSON.parse(localStorage.getItem(DB_KEY) || 'null') || structuredClone(SEED); } catch { return structuredClone(SEED); } })();
+    let session = (() => { try { return JSON.parse(localStorage.getItem(SES_KEY) || 'null'); } catch { return null; } })();
+
+    function saveDb() {
+      try { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+      catch { toast('Bộ nhớ đầy, hãy xóa bớt ảnh cũ'); }
+    }
+    const fmt = n => Number(n || 0).toLocaleString('vi-VN') + 'đ';
+    const curUser = () => session ? db.users.find(u => u.id === session.id) : null;
+    const userById = id => db.users.find(u => u.id === id) || { name: 'Hệ thống', role: 'admin' };
+    const getUserMemo = () => `${db.payment.prefix || 'MEFB'} ${(curUser()?.email || 'USER').split('@')[0].toUpperCase()}`;
+
+    function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2200); }
+    function copyText(t) { navigator.clipboard.writeText(t).then(() => toast('Đã copy')); }
+
+    function setView(v) {
+      if (v === 'ctv' && (!session || !['ctv','admin'].includes(session.role))) return openAuth('login');
+      if (v === 'admin' && (!session || session.role !== 'admin')) return toast('Chỉ Admin mới mở được');
+      document.querySelectorAll('.view').forEach(s => s.classList.remove('active'));
+      document.getElementById('view-' + v).classList.add('active');
+      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.v === v));
+      renderAll();
+    }
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      document.getElementById('swLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('swRegister').classList.toggle('active', mode === 'register');
+      document.getElementById('authTitle').textContent = mode === 'login' ? 'Đăng nhập' : 'Đăng ký tài khoản';
+      document.getElementById('authBtn').textContent = mode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản';
+      document.getElementById('regNameWrap').style.display = mode === 'register' ? 'block' : 'none';
+      document.getElementById('regConfirmWrap').style.display = mode === 'register' ? 'block' : 'none';
+      document.getElementById('authErr').textContent = '';
+    }
+    function openAuth(mode = 'login') { switchAuthMode(mode); document.getElementById('authModal').classList.add('open'); }
+    function closeAuth() { document.getElementById('authModal').classList.remove('open'); }
+    function togglePass(id, btn) {
+      const inp = document.getElementById(id);
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      btn.textContent = show ? 'Ẩn' : 'Hiện';
+    }
+    function fillDemo(email, password) { switchAuthMode('login'); const f = document.getElementById('authForm'); f.email.value = email; f.password.value = password; }
+
+    function submitAuth(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const email = String(fd.get('email') || '').trim().toLowerCase();
+      const password = String(fd.get('password') || '');
+      const errEl = document.getElementById('authErr');
+      if (password.length < 6) { errEl.textContent = 'Mật khẩu tối thiểu 6 ký tự.'; return; }
+
+      if (authMode === 'register') {
+        const p2 = String(fd.get('password2') || '');
+        if (password !== p2) { errEl.textContent = 'Mật khẩu nhập lại không khớp.'; return; }
+        if (db.users.some(u => u.email.toLowerCase() === email)) { errEl.textContent = 'Email này đã được đăng ký.'; return; }
+        const name = String(fd.get('name') || '').trim() || email.split('@')[0];
+        const u = { id: 'u-' + Date.now(), name, email, password, role: 'customer', balance: 0 };
+        db.users.push(u); saveDb();
+        session = { id: u.id, role: u.role };
+        localStorage.setItem(SES_KEY, JSON.stringify(session));
+        e.target.reset(); closeAuth(); renderAll(); toast('Đăng ký thành công');
+      } else {
+        const u = db.users.find(x => x.email.toLowerCase() === email && x.password === password);
+        if (!u) { errEl.textContent = 'Sai email hoặc mật khẩu.'; return; }
+        session = { id: u.id, role: u.role };
+        localStorage.setItem(SES_KEY, JSON.stringify(session));
+        e.target.reset(); closeAuth(); renderAll(); toast('Đăng nhập thành công');
+      }
+    }
+    function logout() { session = null; localStorage.removeItem(SES_KEY); setView('store'); }
+
+    function compressDataUrl(file, maxW, cb) {
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          const scale = Math.min(1, maxW / img.width);
+          c.width = img.width * scale; c.height = img.height * scale;
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          cb(c.toDataURL('image/jpeg', 0.78));
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(file);
+    }
+    function stageFiles(e) {
+      stagedImages = [];
+      Array.from(e.target.files || []).forEach(file => compressDataUrl(file, 860, url => { stagedImages.push(url); renderPreviews(); }));
+    }
+    function renderPreviews() {
+      const html = stagedImages.map((src, i) => `<div class="preview-item"><img src="${src}" /><button type="button" onclick="stagedImages.splice(${i},1);renderPreviews();">×</button></div>`).join('');
+      document.querySelectorAll('[data-preview]').forEach(el => el.innerHTML = html);
+    }
+    function handleQrFile(e) {
+      const file = e.target.files?.[0];
+      if (file) compressDataUrl(file, 720, url => { stagedQr = url; document.getElementById('qrUrl').value = ''; toast('Đã tải ảnh QR'); });
+    }
+    function handleReceiptFile(e) {
+      const file = e.target.files?.[0];
+      if (file) compressDataUrl(file, 720, url => { stagedReceipt = url; toast('Đã đính kèm biên lai'); });
+    }
+
+    function savePaymentQR(e) {
+      e.preventDefault();
+      const urlInput = document.getElementById('qrUrl').value.trim();
+      db.payment = {
+        bank: document.getElementById('qrBank').value.trim(),
+        accountNo: document.getElementById('qrAcc').value.trim(),
+        holder: document.getElementById('qrHolder').value.trim(),
+        prefix: (document.getElementById('qrPrefix').value.trim() || 'MEFB').toUpperCase(),
+        qrImage: stagedQr || urlInput || db.payment.qrImage
+      };
+      stagedQr = ''; saveDb(); renderAll(); toast('Đã lưu mã QR thanh toán');
+    }
+
+    function saveSiteSettings(e) {
+      e.preventDefault();
+      db.settings = { ...db.settings, brand: document.getElementById('setBrand').value.trim() || 'MOIZEFB.COM', accent: document.getElementById('setAccent').value || '#e11d48', title: document.getElementById('setTitle').value.trim(), sub: document.getElementById('setSub').value.trim() };
+      saveDb(); renderAll(); toast('Đã lưu giao diện');
+    }
+
+    function submitAccount(e, status) {
+      e.preventDefault(); if (!session) return openAuth('login');
+      const fd = new FormData(e.target); const code = 'MEFB-' + Math.floor(200 + Math.random() * 799);
+      const title = String(fd.get('title') || '').trim();
+      db.accounts.unshift({
+        id: 'a-' + Date.now(), code, ownerId: session.id, title, category: fd.get('category'),
+        oldPrice: Number(fd.get('oldPrice') || 0), price: Number(fd.get('price')), rentPrice: Number(fd.get('rentPrice') || 0),
+        status: session.role === 'admin' ? status : 'pending',
+        images: stagedImages.length ? [...stagedImages] : [svgCard(code, title)], secret: String(fd.get('secret') || '').trim()
+      });
+      stagedImages = []; renderPreviews(); e.target.reset(); saveDb(); renderAll(); toast('Đã lưu acc');
+    }
+
+    function addToCart(type, id, title, price, mode = 'buy') {
+      const key = id + ':' + mode;
+      if (cart.some(i => i.key === key)) return toast('Đã có trong giỏ');
+      cart.push({ key, type, id, mode, title, price }); renderCart(); toast('Đã thêm vào giỏ');
+    }
+    function openCart() { document.getElementById('cartDrawer').classList.add('open'); }
+    function closeCart() { document.getElementById('cartDrawer').classList.remove('open'); }
+    function buildBill() { return `Đơn ${db.settings.brand}:\n` + cart.map(i => `- ${i.title}: ${fmt(i.price)}`).join('\n'); }
+    function renderCart() {
+      document.getElementById('cartCount').textContent = cart.length;
+      document.getElementById('cartItems').innerHTML = cart.length
+        ? cart.map((i, idx) => `<div class="panel" style="margin:0;padding:10px;"><div class="row"><div><div style="font-weight:700;font-size:13px;">${esc(i.title)}</div><div class="mono muted">${fmt(i.price)}</div></div><button class="btn btn-sm btn-danger" onclick="cart.splice(${idx},1);renderCart();">Xóa</button></div></div>`).join('')
+        : `<p class="muted">Giỏ hàng trống.</p>`;
+      document.getElementById('cartTotal').textContent = fmt(cart.reduce((s,i)=>s+i.price,0));
+    }
+
+    function checkoutCartByWallet() {
+      const u = curUser(); if (!u) { closeCart(); return openAuth('login'); }
+      if (!cart.length) return;
+      const total = cart.reduce((s,i)=>s+i.price,0);
+      if (u.balance < total) { closeCart(); setView('wallet'); return toast('Số dư ví không đủ, hãy nạp QR'); }
+      for (const item of cart) {
+        if (item.type === 'acc') {
+          const a = db.accounts.find(x => x.id === item.id);
+          if (!a || a.status !== 'available') return toast('Có acc đã bán/thuê, vui lòng xóa khỏi giỏ');
+          a.status = item.mode === 'rent' ? 'rented' : 'sold';
+        }
+        db.orders.unshift({ id: 'OD-' + Math.floor(1000+Math.random()*9000), buyerId: u.id, itemId: item.id, title: item.title, amount: item.price, status: 'completed' });
+      }
+      u.balance -= total; cart = []; saveDb(); renderAll(); toast('Thanh toán thành công');
+    }
+
+    function cancelOrder(orderId) {
+      const o = db.orders.find(x => x.id === orderId); if (!o || o.status === 'cancelled') return;
+      const u = userById(o.buyerId);
+      if (o.status === 'completed') u.balance = (u.balance || 0) + o.amount;
+      const a = db.accounts.find(x => x.id === o.itemId);
+      if (a && ['sold','rented'].includes(a.status)) a.status = 'available';
+      o.status = 'cancelled'; saveDb(); renderAll(); toast('Đã hủy & hoàn ví (nếu có)');
+    }
+
+    function requestTopup(e) {
+      e.preventDefault(); const u = curUser(); if (!u) return openAuth('login');
+      const fd = new FormData(e.target);
+      db.topups.unshift({
+        id: 'TP-' + Math.floor(1000+Math.random()*9000), userId: u.id,
+        amount: Number(fd.get('amount')), memo: getUserMemo(),
+        ref: String(fd.get('ref') || '').trim(), receipt: stagedReceipt, status: 'pending'
+      });
+      stagedReceipt = ''; e.target.reset(); saveDb(); renderAll(); toast('Đã gửi phiếu nạp QR');
+    }
+
+    function approveTopup(id, ok) {
+      const t = db.topups.find(x => x.id === id); if (!t || t.status !== 'pending') return;
+      t.status = ok ? 'approved' : 'rejected';
+      if (ok) { const u = userById(t.userId); u.balance = (u.balance || 0) + t.amount; }
+      saveDb(); renderAll(); toast(ok ? 'Đã duyệt & cộng ví' : 'Đã từ chối');
+    }
+
+    function openDetail(id) {
+      const a = db.accounts.find(x => x.id === id); if (!a) return;
+      const safeTitle = esc(a.title).replace(/'/g, '');
+      document.getElementById('detailBody').innerHTML = `
+        <div class="row" style="margin-bottom:10px;"><div><div class="mono muted">${esc(a.code)} • ${esc(a.category)}</div><h3>${esc(a.title)}</h3></div><button class="btn btn-sm" onclick="closeDetail()">Đóng</button></div>
+        <img id="detImg" src="${a.images[0]}" style="width:100%;max-height:340px;object-fit:contain;background:#000;border-radius:10px;" />
+        <div class="thumbs">${a.images.map((s,i)=>`<img src="${s}" class="${i===0?'active':''}" onclick="document.getElementById('detImg').src='${s}'" />`).join('')}</div>
+        <div class="row" style="margin-top:14px;flex-wrap:wrap;">
+          <strong class="mono" style="font-size:19px;">Mua: ${fmt(a.price)}</strong>
+          <div class="row" style="gap:8px;">
+            ${a.rentPrice>0 && a.status==='available' ? `<button class="btn" onclick="addToCart('acc','${a.id}','[Thuê 1N] ${safeTitle}',${a.rentPrice},'rent');closeDetail();openCart();">Thuê ${fmt(a.rentPrice)}/ngày</button>` : ''}
+            ${a.status==='available' ? `<button class="btn btn-primary" onclick="addToCart('acc','${a.id}','${safeTitle}',${a.price},'buy');closeDetail();openCart();">Mua acc</button>` : `<span class="badge b-warn">${esc(a.status)}</span>`}
+          </div>
+        </div>`;
+      document.getElementById('detailModal').classList.add('open');
+    }
+    function closeDetail() { document.getElementById('detailModal').classList.remove('open'); }
+
+    function renderAll() {
+      const s = db.settings;
+      document.documentElement.style.setProperty('--accent', s.accent);
+      document.getElementById('brandText').textContent = s.brand;
+      document.getElementById('heroBadge').textContent = s.badge;
+      document.getElementById('heroTitle').textContent = s.title;
+      document.getElementById('heroSub').textContent = s.sub;
+
+      const u = curUser();
+      const isCtv = u && ['ctv','admin'].includes(u.role);
+      const isAdmin = u && u.role === 'admin';
+      ['navCtv','mNavCtv'].forEach(id => document.getElementById(id).style.display = isCtv ? '' : 'none');
+      ['navAdmin','mNavAdmin'].forEach(id => document.getElementById(id).style.display = isAdmin ? '' : 'none');
+      document.getElementById('authActions').innerHTML = u
+        ? `<span class="badge b-ok">${esc(u.role)}</span><button class="btn btn-sm" onclick="logout()">Thoát</button>`
+        : `<button class="btn btn-sm" onclick="openAuth('login')">Đăng nhập</button><button class="btn btn-primary btn-sm" onclick="openAuth('register')">Đăng ký</button>`;
+
+      const feat = db.accounts.find(a => a.status === 'available') || db.accounts[0];
+      document.getElementById('heroFeatured').innerHTML = feat ? `<img src="${feat.images[0]}" /><div class="row" style="padding:14px;"><div><div class="mono muted">${esc(feat.code)}</div><strong>${esc(feat.title)}</strong></div><button class="btn btn-primary btn-sm" onclick="openDetail('${feat.id}')">${fmt(feat.price)}</button></div>` : '';
+
+      const q = (document.getElementById('qInput').value || '').toLowerCase();
+      const cat = document.getElementById('catFilter').value;
+      const sort = document.getElementById('sortFilter').value;
+      let list = db.accounts.filter(a => a.status === 'available' && (cat==='all'||a.category===cat) && (a.code+' '+a.title).toLowerCase().includes(q));
+      if (sort==='asc') list.sort((a,b)=>a.price-b.price);
+      if (sort==='desc') list.sort((a,b)=>b.price-a.price);
+      document.getElementById('storeGrid').innerHTML = list.map(a => `
+        <article class="card">
+          <div class="thumb" onclick="openDetail('${a.id}')"><img src="${a.images[0]}" /><span class="pill">${esc(a.category)}</span><span class="pill pill-r">${a.images.length} ảnh</span></div>
+          <div class="card-body">
+            <div class="mono muted">${esc(a.code)}</div>
+            <h3>${esc(a.title)}</h3>
+            <div>${a.oldPrice>0?`<span class="strike mono">${fmt(a.oldPrice)}</span>`:''}<strong class="mono">${fmt(a.price)}</strong>${a.rentPrice>0?`<div class="muted mono">Thuê: ${fmt(a.rentPrice)}/ngày</div>`:''}</div>
+            <div class="card-foot"><button class="btn btn-sm" onclick="openDetail('${a.id}')">Chi tiết</button><button class="btn btn-sm btn-primary" onclick="addToCart('acc','${a.id}','${esc(a.title).replace(/'/g,'')}',${a.price},'buy')">Mua</button></div>
+          </div>
+        </article>`).join('') || `<p class="muted">Không có acc trống.</p>`;
+
+      document.getElementById('serviceGrid').innerHTML = db.services.map(sv => `<div class="card"><div class="card-body"><div class="mono muted">${esc(sv.id)}</div><h3>${esc(sv.title)}</h3><div class="card-foot"><strong class="mono">${fmt(sv.price)}</strong><button class="btn btn-sm btn-primary" onclick="addToCart('svc','${sv.id}','${esc(sv.title)}',${sv.price},'svc')">Thêm</button></div></div></div>`).join('');
+
+      document.getElementById('walletGuestNotice').style.display = u ? 'none' : 'block';
+      document.getElementById('walletAuthBox').style.display = u ? 'block' : 'none';
+      if (u) {
+        document.getElementById('walletUserName').textContent = u.name;
+        document.getElementById('walletBalance').textContent = fmt(u.balance);
+        document.getElementById('payQrImg').src = db.payment.qrImage;
+        document.getElementById('payBankName').textContent = db.payment.bank;
+        document.getElementById('payAccountNo').textContent = db.payment.accountNo;
+        document.getElementById('payHolder').textContent = db.payment.holder;
+        document.getElementById('payMemo').textContent = getUserMemo();
+        const myT = db.topups.filter(t => t.userId === u.id);
+        document.getElementById('topupRows').innerHTML = myT.map(t => `<tr><td class="mono">${t.id}</td><td class="mono">${fmt(t.amount)}</td><td class="mono">${esc(t.memo)} ${t.ref?'('+esc(t.ref)+')':''}</td><td><span class="badge ${t.status==='approved'?'b-ok':t.status==='rejected'?'b-err':'b-warn'}">${t.status}</span></td></tr>`).join('') || `<tr><td colspan="4" class="muted">Chưa có nạp tiền.</td></tr>`;
+        const myO = db.orders.filter(o => o.buyerId === u.id);
+        document.getElementById('myOrderBox').innerHTML = myO.map(o => {
+          const acc = db.accounts.find(a => a.id === o.itemId);
+          return `<div class="panel"><div class="row"><strong>${o.id} • ${esc(o.title)}</strong><span class="badge ${o.status==='completed'?'b-ok':'b-err'}">${o.status}</span></div><div class="mono muted">Bàn giao: ${o.status==='completed' ? esc(acc ? acc.secret : 'Coin/Mod — liên hệ shop') : 'Đã hủy'}</div></div>`;
+        }).join('') || `<div class="panel muted">Chưa có đơn.</div>`;
+      }
+
+      if (isCtv) {
+        const mine = db.accounts.filter(a => a.ownerId === u.id || isAdmin);
+        document.getElementById('ctvRows').innerHTML = mine.map(a => `<tr><td class="mono">${esc(a.code)}</td><td>${esc(a.title)}</td><td class="mono">${fmt(a.price)}</td><td class="mono">${fmt(a.rentPrice)}</td><td>${esc(a.status)}</td><td><button class="btn btn-sm" onclick="copyText('[${esc(a.code)}] ${esc(a.title)} - ${fmt(a.price)}')">Copy</button></td></tr>`).join('');
+      }
+
+      if (isAdmin) {
+        document.getElementById('qrBank').value = db.payment.bank;
+        document.getElementById('qrAcc').value = db.payment.accountNo;
+        document.getElementById('qrHolder').value = db.payment.holder;
+        document.getElementById('qrPrefix').value = db.payment.prefix;
+        document.getElementById('setBrand').value = s.brand;
+        document.getElementById('setAccent').value = s.accent;
+        document.getElementById('setTitle').value = s.title;
+        document.getElementById('setSub').value = s.sub;
+
+        document.getElementById('adminTopupRows').innerHTML = db.topups.map(t => `<tr><td class="mono">${t.id}</td><td>${esc(userById(t.userId).name)}</td><td class="mono">${fmt(t.amount)}</td><td>${t.receipt?`<img src="${t.receipt}" style="width:52px;height:36px;object-fit:cover;border-radius:4px;vertical-align:middle;margin-right:6px;" />`:''}<span class="mono">${esc(t.ref || t.memo)}</span></td><td>${t.status}</td><td>${t.status==='pending'?`<button class="btn btn-sm btn-ok" onclick="approveTopup('${t.id}',true)">Duyệt</button> <button class="btn btn-sm btn-danger" onclick="approveTopup('${t.id}',false)">Từ chối</button>`:''}</td></tr>`).join('') || `<tr><td colspan="6" class="muted">Trống.</td></tr>`;
+        document.getElementById('adminAccRows').innerHTML = db.accounts.map(a => `<tr><td class="mono">${esc(a.code)}</td><td><img src="${a.images[0]}" style="width:58px;height:36px;object-fit:cover;border-radius:5px;" /></td><td>${esc(a.title)}</td><td class="mono">${fmt(a.price)}</td><td>${esc(a.status)}</td><td>${a.status==='pending'?`<button class="btn btn-sm btn-ok" onclick="db.accounts.find(x=>x.id==='${a.id}').status='available';saveDb();renderAll();">Duyệt</button>`:''} <button class="btn btn-sm btn-danger" onclick="db.accounts=db.accounts.filter(x=>x.id!=='${a.id}');saveDb();renderAll();">Xóa</button></td></tr>`).join('');
+        document.getElementById('adminOrderRows').innerHTML = db.orders.map(o => `<tr><td class="mono">${o.id}</td><td>${esc(userById(o.buyerId).name)}</td><td>${esc(o.title)}</td><td class="mono">${fmt(o.amount)}</td><td>${o.status}</td><td>${o.status!=='cancelled'?`<button class="btn btn-sm btn-danger" onclick="cancelOrder('${o.id}')">Hủy & hoàn</button>`:''}</td></tr>`).join('') || `<tr><td colspan="6" class="muted">Chưa có đơn.</td></tr>`;
+        document.getElementById('adminUserRows').innerHTML = db.users.map(usr => `<tr><td>${esc(usr.name)}</td><td class="mono">${esc(usr.email)}</td><td>${usr.role}</td><td><select class="select" style="width:auto;" onchange="db.users.find(x=>x.id==='${usr.id}').role=this.value;saveDb();renderAll();"><option ${usr.role==='customer'?'selected':''}>customer</option><option ${usr.role==='ctv'?'selected':''}>ctv</option><option ${usr.role==='admin'?'selected':''}>admin</option></select></td></tr>`).join('');
+      }
+      renderCart();
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAuth(); closeDetail(); closeCart(); } });
+    renderAll();
+  </script>
+</body>
+</html>
